@@ -8,7 +8,8 @@ export function generateStaticParams() {
   return services.map(s => ({ serviceSlug: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: { serviceSlug: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ serviceSlug: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const service = getServiceBySlug(params.serviceSlug);
   if (!service) return { title: 'Service not found' };
 
@@ -35,7 +36,8 @@ export function generateMetadata({ params }: { params: { serviceSlug: string } }
   };
 }
 
-export default function ServicePage({ params }: { params: { serviceSlug: string } }) {
+export default async function ServicePage({ params: paramsPromise }: { params: Promise<{ serviceSlug: string }> }) {
+  const params = await paramsPromise;
   const service = getServiceBySlug(params.serviceSlug);
   if (!service) notFound();
   return <ServiceDetailClient service={service} />;

@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { LOCATIONS, toSlug, getCityBySlug } from '@/data/locations';
 
-export const runtime = 'edge';
 export const alt = 'Private investigators serving this Manhattan neighborhood';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';

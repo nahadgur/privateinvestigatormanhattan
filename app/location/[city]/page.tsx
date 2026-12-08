@@ -10,7 +10,8 @@ export function generateStaticParams() {
   return allCities.map(city => ({ city: toSlug(city) }));
 }
 
-export function generateMetadata({ params }: { params: { city: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ city: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const cityName = getCityBySlug(params.city);
   if (!cityName) return { title: 'Area not found' };
 
@@ -37,7 +38,8 @@ export function generateMetadata({ params }: { params: { city: string } }): Meta
   };
 }
 
-export default function CityPage({ params }: { params: { city: string } }) {
+export default async function CityPage({ params: paramsPromise }: { params: Promise<{ city: string }> }) {
+  const params = await paramsPromise;
   const cityName = getCityBySlug(params.city);
   if (!cityName) notFound();
   return <CityPageClient cityName={cityName} citySlug={params.city} />;

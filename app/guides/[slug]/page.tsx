@@ -8,7 +8,8 @@ export function generateStaticParams() {
   return getPublishedGuides().map(g => ({ slug: g.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const guide = getGuideBySlug(params.slug);
   if (!guide || !isGuidePublished(guide)) return { title: 'Guide not found' };
 
@@ -41,7 +42,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function GuidePage({ params }: { params: { slug: string } }) {
+export default async function GuidePage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const guide = getGuideBySlug(params.slug);
   if (!guide || !isGuidePublished(guide)) notFound();
   return <GuideArticleClient guide={guide} />;
